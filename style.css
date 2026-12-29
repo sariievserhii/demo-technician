@@ -1,0 +1,100 @@
+/* White tiles, and the two pipes of every house: hot is red, cold is blue */
+:root{--hot:#d42d20;--cold:#1565c8;--ink:#14202b;--soft:#4b5a67;--tile:#f3f7f9;--grout:#dde6eb;--drain:#8b979f;--side:max(20px,calc((100vw - 1120px)/2))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--ink);font:500 18px/1.65 "M PLUS Rounded 1c",system-ui,sans-serif}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,76px)}
+h2{font-size:clamp(30px,3.8vw,44px)}
+h3{font-size:22px}
+p{margin:0;max-width:56ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cold);outline-offset:4px;border-radius:8px}
+section{padding:88px var(--side)}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:12px var(--side);background:#fff;border-bottom:2px solid var(--grout)}
+.logo{font-weight:800;font-size:clamp(18px,5.4vw,21px);line-height:1.2;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;padding:9px 0}
+nav a:hover{color:var(--cold)}
+.lang{text-decoration:none;font-weight:500;border:2px solid var(--grout);border-radius:99px;padding:7px 16px}
+.lang:hover{border-color:var(--cold)}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:44px 64px;background:
+  linear-gradient(var(--grout) 2px,transparent 2px) 0 0/72px 72px,linear-gradient(90deg,var(--grout) 2px,transparent 2px) 0 0/72px 72px,var(--tile)}
+.lead{margin:24px 0 32px;font-size:20px;max-width:44ch}
+.btn{display:inline-block;background:var(--hot);color:#fff;font-weight:800;font-size:21px;line-height:1.2;text-decoration:none;padding:19px 32px;border-radius:99px}
+.btn:hover{background:#ad2016}
+.more{display:block;width:fit-content;margin-top:20px;font-weight:500;text-underline-offset:6px;padding:6px 0}
+.house p{text-align:center;font-weight:500;margin:0 auto 6px}
+.house svg{display:block;width:100%;max-width:520px;margin:auto}
+.room{fill:#fff}
+.earth{fill:#cfd9df}
+.wall{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round}
+.thing{fill:#fff;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.tank{fill:#dfe7ec;stroke:var(--ink);stroke-width:5}
+.line{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.thin{stroke-width:4}
+.cold,.hot,.drain{fill:none;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.cold{stroke:var(--cold)}.hot{stroke:var(--hot)}.drain{stroke:var(--drain);stroke-width:16}
+.hit{fill:transparent}
+.dot{fill:var(--ink);stroke:#fff;stroke-width:4}
+.house text{fill:#fff;font-weight:800;font-size:23px;text-anchor:middle}
+.house a:hover .dot,.house a:focus-visible .dot{fill:var(--cold)}
+.house a:focus-visible{outline:0}
+.house a:focus-visible .dot{stroke:var(--ink)}
+
+.services{list-style:none;margin:36px 0 0;padding:0}
+.services li{display:grid;grid-template-columns:44px 1fr auto;gap:22px;align-items:center;padding:22px 16px;margin:0 -16px;border-bottom:2px solid var(--grout)}
+.services li:target{background:#e6f0fc;border-radius:14px}
+.num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:20px}
+.services li:target .num{background:var(--cold)}
+.services div p{color:var(--soft)}
+.price{font-weight:800;font-size:28px;line-height:1.2;white-space:nowrap}
+.price small{font-weight:400;font-size:16px}
+.note{margin-top:22px;color:var(--soft);max-width:none}
+
+#leak{background:var(--cold);color:#fff}
+#leak ol{margin:34px 0 40px;padding:0 0 0 1.3em;display:grid;gap:20px;font-size:20px;max-width:46em}
+#leak li::marker{font-weight:800}
+#leak strong{display:block;font-weight:800;font-size:23px;line-height:1.35}
+#leak .btn{background:#fff;color:var(--ink)}
+#leak .btn:hover{background:var(--ink);color:#fff}
+#leak :focus-visible{outline-color:#fff}
+
+.photos{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+figure{margin:0;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--tile);border:2px solid var(--grout)}
+figure img{width:100%;height:100%;object-fit:cover}
+figcaption{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:16px;line-height:1.45;color:var(--soft)}
+figcaption svg{width:44px;margin-bottom:10px;fill:none;stroke:var(--drain);stroke-width:3;stroke-linejoin:round}
+figcaption b{font-weight:800;color:var(--ink)}
+
+#contact{background:var(--tile);border-top:2px solid var(--grout)}
+.phone{display:inline-block;margin:18px 0 40px;font-weight:800;font-size:clamp(40px,8vw,92px);line-height:1.1;color:var(--hot);text-decoration:none;white-space:nowrap}
+.phone:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px}
+.cols p,table{margin-top:12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;font-weight:500;padding:9px 0;border-bottom:2px solid var(--grout)}
+td{text-align:right;font-weight:800}
+
+footer{padding:24px var(--side);font-size:16px;color:var(--soft)}
+.callbar{display:none}
+.demo{display:none;position:fixed;z-index:9;left:50%;bottom:24px;translate:-50% 0;width:min(440px,calc(100vw - 32px));background:var(--ink);color:#fff;border-radius:20px;padding:22px 26px}
+.demo:target{display:block}
+.demo a{display:inline-block;margin-top:10px;font-weight:800;text-underline-offset:5px;padding:6px 0}
+
+@media (max-width:860px){
+  section{padding-block:60px}
+  nav{display:none}
+  .hero,.photos,.cols{grid-template-columns:minmax(0,1fr)}
+  .hero{gap:44px;padding-block:36px 48px}
+  .photos figure{aspect-ratio:16/9}
+  footer{padding-bottom:96px}
+  .callbar{display:block;position:fixed;z-index:6;left:16px;right:16px;bottom:14px;background:var(--hot);color:#fff;text-align:center;font-weight:800;font-size:20px;line-height:1.2;text-decoration:none;padding:17px;border-radius:99px;box-shadow:0 0 0 4px #fff}
+}
+@media (max-width:560px){
+  .services li{grid-template-columns:44px 1fr;gap:6px 16px;align-items:start}
+  .price{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
